@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 45.63">
+  <defs>
+    <linearGradient id="tip" x2=".13" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#9c642c"/><stop offset=".25" stop-color="#e1aa60"/><stop offset=".40" stop-color="#f4cb80"/><stop offset=".56" stop-color="#b67833"/><stop offset=".77" stop-color="#854412"/><stop offset="1" stop-color="#b67e39"/>
+    </linearGradient>
+    <linearGradient id="collar" x2=".06" y2="1">
+      <stop stop-color="#966027"/><stop offset=".12" stop-color="#ae742e"/><stop offset=".33" stop-color="#e8af62"/><stop offset=".43" stop-color="#d99a46"/><stop offset=".68" stop-color="#aa6c25"/><stop offset=".85" stop-color="#8d521b"/><stop offset="1" stop-color="#dd9d4d"/>
+    </linearGradient>
+    <linearGradient id="lip"><stop stop-color="#f5c477" stop-opacity=".93"/><stop offset=".45" stop-color="#b07429" stop-opacity="0"/><stop offset="1" stop-color="#7b481f" stop-opacity=".65"/></linearGradient>
+  </defs>
+  <path d="M15 14C9 14 1 18 .9 22c-.2 4 7.1 9 14.1 10Z" fill="url(#tip)"/>
+  <path d="M21 10c-3-.7-7.9.5-8.5 2.4-1.7 4-1.8 16.9-.1 20.5.9 2 5.8 3.1 8.6 2.4Z" fill="url(#collar)"/>
+  <path d="M25 7.4c-3-.8-6 .3-7 2-2.1 3.6-2.2 23.9-.1 27.3 1.1 1.8 4.4 2.6 7.1 2Z" fill="url(#tip)"/>
+  <path id="rim" d="M23 .8c3.1-1.1 8.7-.9 11.7-.1 2.7 1.2 2.3 4.7 2.3 8.2v27.7c0 4.5.2 7.2-2.8 8.1-3.5 1.2-9.6 1-12.3-.5-2.1-1.2-2.1-4.2-2.3-8.3-.4-7.5-.4-19.3.2-27C20 4 20.5 1.8 23 .8Z" fill="url(#collar)"/>
+  <use href="#rim" fill="url(#lip)" opacity=".3"/>
+</svg>

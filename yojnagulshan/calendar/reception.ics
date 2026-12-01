@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yojna and Gulshan//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:reception-bilaspur-2027@gulshan-yojna.local
+DTSTAMP:20261201T190027Z
+SEQUENCE:1
+DTSTART:20270202T143000Z
+SUMMARY:Yojna and Gulshan - Reception
+LOCATION:The Ananda Imperial\, Bilaspur\, Chhattisgarh
+END:VEVENT
+END:VCALENDAR

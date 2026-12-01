@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 100">
+  <defs>
+    <linearGradient id="g" x2="0.1" y2="1"><stop stop-color="#fae9a5"/><stop offset=".24" stop-color="#f2ba58"/><stop offset=".57" stop-color="#a16b2b"/><stop offset=".82" stop-color="#edbc56"/><stop offset="1" stop-color="#ac762b"/></linearGradient>
+    <radialGradient id="p" cx="50%" cy="20%" r="90%"><stop stop-color="#ffdfcf"/><stop offset=".35" stop-color="#f6b8ad"/><stop offset=".7" stop-color="#e58f87"/><stop offset="1" stop-color="#b36355"/></radialGradient>
+    <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#d5bb76"/><stop offset=".5" stop-color="#68804a"/><stop offset="1" stop-color="#ae984d"/></linearGradient>
+    <g id="flourish">
+      <path fill="none" stroke="url(#g)" stroke-width="3.6" stroke-linecap="round" d="M9 59c24-10 29 5 46 3 23-1 26-22 43-21 18 1 24 21 47 22 25 1 38-20 64-15 17 3 20 16 43 13M65 59c-16 0-26-13-18-22 6-7 16-5 17 2 1 5-4 8-7 6M89 44c-12 3-14-8-10-14 5-7 16-6 18 0 2 5-2 9-5 8M115 48c9-11 12-15 22-16 9-1 12 3 13 8M147 62c-10-7-8-20 0-23 7-4 15 3 11 9M182 51c-6 8-7 16-4 24 5 12 20 15 23 3 1-5-4-10-8-6M39 62c-9 2-13 9-10 15M204 50c12-10 27-8 37 1"/>
+      <g fill="url(#g)"><path d="M0 59q7-3 13-10l-1 8q6-6 13-4-5 8-11 9l6 4q-9 3-20-7ZM31 60q14 0 15 11-11-1-15-11Zm61-18q4-12 13-13 2 8-13 13Zm30 14q1-10 9-13 4 9-9 13Zm39 4q1 9 9 12-1-10-9-12Z"/></g>
+      <g fill="url(#leaf)"><path d="M79 54q-12-10-19-6 4 9 19 6Zm26-10q2-12 12-14 1 10-12 14Zm57 13q10 0 13 10-11-2-13-10Zm45-11q-5-11-14-10 3 9 14 10Z"/></g>
+    </g>
+    <path id="petal" d="M259 70C244 54 244 35 259 3c15 28 17 48 0 67Z" stroke="#d5a24e" stroke-width="1.7" fill="url(#p)"/>
+    <path id="petal-line" d="M259 66q-3-21 0-56" stroke="#fff1d3" fill="none" stroke-width="1.3" opacity=".85"/>
+  </defs>
+  <use href="#flourish"/><use href="#flourish" transform="translate(518 0) scale(-1 1)"/>
+  <g transform="rotate(-65 259 70)"><use href="#petal"/><use href="#petal-line"/></g><g transform="rotate(65 259 70)"><use href="#petal"/><use href="#petal-line"/></g>
+  <g transform="rotate(-40 259 70)"><use href="#petal"/><use href="#petal-line"/></g><g transform="rotate(40 259 70)"><use href="#petal"/><use href="#petal-line"/></g>
+  <g transform="rotate(-19 259 70)"><use href="#petal"/><use href="#petal-line"/></g><g transform="rotate(19 259 70)"><use href="#petal"/><use href="#petal-line"/></g>
+  <use href="#petal"/><use href="#petal-line"/>
+  <path d="M219 61q14 25 38 10-20 24-38-10Zm80 0q-14 25-38 10 20 24 38-10Zm-40 10q13 14 0 25-13-11 0-25Z" fill="url(#g)" stroke="#996430" stroke-width="1.1"/>
+</svg>

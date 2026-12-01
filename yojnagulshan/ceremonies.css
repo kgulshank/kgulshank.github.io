@@ -1,0 +1,151 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('assets/fraunces-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
+.scroll-section {
+  --sheet: 50vw;
+  --spindle: calc(var(--sheet) * 31 / 329);
+  --ribbon: clamp(12px, calc(var(--sheet) * .026), 20px);
+  --name: 40px;
+  --parent: 24px;
+  --relation: 20px;
+  --closing-type: 22px;
+  --family-depth: 381.5px;
+  --note-depth: 194.8px;
+  display: grid;
+  justify-items: center;
+  row-gap: calc(var(--spindle) + clamp(48px, 8vw, 88px));
+  padding: calc(clamp(48px, 9vw, 120px) + var(--spindle) / 2) 0;
+  background: #fde5c9 url("assets/scroll-paper-motif.svg") top center / clamp(108px, 17.8svh, 200px) auto repeat;
+  font-family: 'Fraunces', Georgia, serif;
+  text-align: center;
+  color: #feb669;
+}
+.family-scroll {
+  position: relative;
+  width: var(--sheet);
+  --text-space: var(--family-depth);
+}
+#bride-family { --text-space: var(--bride-depth, var(--family-depth)); }
+#couples-note { --text-space: var(--note-depth); }
+.family-hanging {
+  position: relative;
+  filter: drop-shadow(0 calc(var(--spindle) * .15) calc(var(--spindle) * .20) #3e082359)
+          drop-shadow(0 calc(var(--spindle) * .60) calc(var(--spindle) * .90) #3e08234d);
+}
+.scroll-behind { position: absolute; inset: 0; display: grid; place-items: center; }
+.scroll-behind img { position: absolute; height: 62%; width: auto; max-width: 85%; object-fit: contain; }
+.scroll-silk {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.4em;
+  width: 100%;
+  /* Keep the reference manuscript proportions even when a family supplies fewer names. */
+  min-height: max(min(470px, 92vw), calc(var(--sheet) * .4654 + var(--text-space)));
+  padding: 18% 8%;
+  font-size: 16px;
+  font-weight: 500;
+  background:
+    linear-gradient(#14000880, transparent calc(var(--spindle) * 1.3)) top / 100% 51% no-repeat,
+    linear-gradient(to top, #14000880, transparent calc(var(--spindle) * 1.3)) bottom / 100% 51% no-repeat,
+    repeating-linear-gradient(90deg, #0000000a 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse 70% 60% at center, #6c0634, #56032a 55%, #4a021e);
+  box-shadow: inset 12px 0 18px -12px #140008b2, inset -12px 0 18px -12px #140008b2;
+}
+.scroll-silk::before,.scroll-silk::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: var(--ribbon);
+  border-inline: 1px solid #dda75e;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cg fill='%23e4ac64'%3E%3Cpath d='M10 .9 12.1 4 10 7 7.9 4Zm0 9.8 2.1 3L10 17l-2.1-3.2ZM3.6 9l3-2.2 2 2.2-2 2.1Zm7.8 0 2.1-2.2 3 2.2-3 2.1Z'/%3E%3C/g%3E%3C/svg%3E") center top / 100% auto repeat-y;
+  pointer-events: none;
+}
+.scroll-silk::before { left: 0; }.scroll-silk::after { right: 0; }
+.scroll-silk h2 { margin: 0 0 .3em; font: 500 var(--name)/1.1 'Fraunces', Georgia, serif; color: inherit; }
+.scroll-silk p { margin: 0; }
+.scroll-kin { display: flex; flex-direction: column; align-items: center; }
+.scroll-kin { gap: 4px; }
+.scroll-kin span { font-size: var(--relation); font-weight: 500; }
+.scroll-kin span:first-child { opacity: .85; }
+.scroll-kin strong { font-size: var(--parent); font-weight: 500; line-height: 1.2; }
+.scroll-note { font-size: var(--closing-type); line-height: 1.7; text-wrap: balance; }
+.scroll-divider-art { width: 65%; aspect-ratio: 5.18; display: block; margin-top: 1.2em; }
+.scroll-roll {
+  position: absolute; inset-inline: 0; height: var(--spindle); z-index: 1;
+  transform: translateY(-50%);
+}
+.scroll-roll::before,.scroll-roll::after {
+  content: ''; position: absolute; z-index: 1; top: 50%; width: 9.12%; aspect-ratio: 37 / 45.63;
+  transform: translateY(-50%); background: url('assets/scroll-finial.svg') center / contain no-repeat;
+}
+.scroll-roll::before { right: 98.63%; }
+.scroll-roll::after { left: 98.63%; transform: translateY(-50%) scaleX(-1); }
+.scroll-roll {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 329 31' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%237f1344'/%3E%3Cstop offset='.18' stop-color='%239a2452'/%3E%3Cstop offset='.40' stop-color='%23831d44'/%3E%3Cstop offset='.67' stop-color='%235c0b2b'/%3E%3Cstop offset='.86' stop-color='%2348011e'/%3E%3Cstop offset='.96' stop-color='%23820031'/%3E%3Cstop offset='1' stop-color='%2340001b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 0Q162 5 329 0V31Q169 29 0 31Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.top-roll { top: 0; }.bottom-roll { top: 100%; }
+.family-scroll[data-falling] .scroll-silk { clip-path: inset(0 0 calc(100% - var(--spindle)) 0); }
+.family-scroll[data-falling] .bottom-roll { top: var(--spindle); }
+.family-scroll.has-fallen .scroll-silk { animation: silk-fall 1.4s .15s both; }
+.family-scroll.has-fallen .top-roll { animation: spindle-tug 1.4s .15s both; }
+.family-scroll.has-fallen .bottom-roll { animation: spindle-fall 1.4s .15s both, spindle-swing 1.4s .15s both; }
+@keyframes spindle-fall {
+  0% { top: var(--spindle); animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+  60% { top: calc(100% + var(--spindle) * .35); animation-timing-function: cubic-bezier(.25,.6,.45,1); }
+  72% { top: calc(100% - var(--spindle) * .18); animation-timing-function: ease-in-out; }
+  83% { top: calc(100% + var(--spindle) * .09); animation-timing-function: ease-in-out; }
+  92% { top: calc(100% - var(--spindle) * .035); animation-timing-function: ease-in-out; }
+  100% { top: 100%; }
+}
+@keyframes silk-fall {
+  0% { clip-path: inset(0 0 calc(100% - var(--spindle)) 0); animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+  60% { clip-path: inset(0); animation-timing-function: cubic-bezier(.25,.6,.45,1); }
+  72% { clip-path: inset(0 0 calc(var(--spindle) * .18) 0); animation-timing-function: ease-in-out; }
+  83% { clip-path: inset(0); animation-timing-function: ease-in-out; }
+  92% { clip-path: inset(0 0 calc(var(--spindle) * .035) 0); animation-timing-function: ease-in-out; }
+  100% { clip-path: inset(0); }
+}
+@keyframes spindle-tug {
+  0%, 57%, 86%, 100% { translate: 0 0; }
+  63% { translate: 0 calc(var(--spindle) * .16); }
+  75% { translate: 0 calc(var(--spindle) * -.05); }
+}
+@keyframes spindle-swing {
+  0%, 58%, 100% { transform: translateY(-50%) rotate(0); }
+  64% { transform: translateY(-50%) rotate(-.8deg); }
+  74% { transform: translateY(-50%) rotate(.55deg); }
+  84% { transform: translateY(-50%) rotate(-.25deg); }
+}
+.scroll-replay {
+  position: absolute; z-index: 2; top: calc(100% + var(--spindle) / 2 + 2px); left: 50%;
+  transform: translateX(-50%); min-height: 38px; padding: 7px 14px; border: 0; background: transparent;
+  color: #754522; font: 500 11px/1.3 'Fraunces',Georgia,serif; white-space: nowrap; opacity: 0;
+}
+.family-scroll:hover .scroll-replay, .scroll-replay:focus-visible, .family-scroll[data-reduced] .scroll-replay { opacity: 1; }
+@media (hover:none) { .scroll-replay { opacity: .85; } }
+.scroll-replay:focus-visible { outline: 2px solid currentColor; }
+@media (min-width:2254px) { .scroll-section { --note-depth:157.4px; } }
+@media (min-width:1025px) and (max-width:1137px) { .scroll-section { --note-depth:232.1px; } }
+@media (max-width:1024px) { .scroll-section { --sheet:80vw; } }
+@media (max-width:900px) {
+  .scroll-section { --name:30px; --parent:20px; --relation:18px; --family-depth:340.4px; --note-depth:180.7px; }
+}
+@media (min-width:701px) and (max-width:711px) { .scroll-section { --note-depth:218.1px; } }
+@media (max-width:700px) { .scroll-section { --closing-type:17px; --note-depth:0px; } }
+@media (max-width:560px) {
+  .scroll-section { --name:26px; --parent:18px; --relation:16px; --family-depth:313.1px; }
+}
+@media (max-width:500px) { .scroll-section { padding-block: calc(64px + var(--spindle) / 2); } }
+@media (max-width:458px) { .scroll-section { --family-depth:334.7px; --bride-depth:313.1px; } }
+@media (max-width:384px) { .scroll-section { --family-depth:356.3px; } }
+@media (max-width:383px) { .scroll-section { --family-depth:384.9px; } }
+@media (max-width:381px) { .scroll-section { --note-depth:215.9px; } }
+@media (max-width:378px) { .scroll-section { --family-depth:406.5px; } }
+@media (max-width:363px) { .scroll-section { --bride-depth:334.7px; } }
+@media (max-width:361px) { .scroll-section { --bride-depth:356.3px; } }
+@media (max-width:358px) { .scroll-section { --bride-depth:384.9px; } }
+@media (max-width:330px) { .scroll-section { --bride-depth:406.5px; } }
+@media (max-width:304px) { .scroll-section { --note-depth:244.8px; } }

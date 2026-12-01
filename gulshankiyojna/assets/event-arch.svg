@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 520" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="rim" x2=".95" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#956a39"/><stop offset=".26" stop-color="#eed1a7"/><stop offset=".55" stop-color="#a67b4c"/><stop offset=".8" stop-color="#edc394"/><stop offset="1" stop-color="#855a2d"/></linearGradient>
+  <radialGradient id="paper" r=".76"><stop stop-color="#fff0d4"/><stop offset=".78" stop-color="#fde5c9"/><stop offset="1" stop-color="#d9b788"/></radialGradient>
+  <path id="profile" d="M3 517V250Q3 222 25 209Q14 188 28 164Q43 135 75 135Q69 105 90 80Q107 59 135 57Q135 32 160 20Q176 12 185 3Q194 12 210 20Q235 33 235 57Q264 58 281 81Q300 105 295 135Q330 137 343 166Q354 191 344 209Q367 222 367 250V517Z"/>
+</defs>
+<use href="#profile" fill="url(#paper)" stroke="#6b472a" stroke-width="5"/>
+<use href="#profile" fill="none" stroke="url(#rim)" stroke-width="3"/>
+<use href="#profile" fill="none" stroke="#a1804c" stroke-width="1.9" transform="translate(4.4 5.2) scale(.976 .979)"/>
+</svg>

@@ -1,0 +1,334 @@
+/* The courtyard is one freestanding painting on the same cream paper as the date. */
+.pavilion-interlude {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(44px, 8vw, 96px) 0 max(48px, calc(10.95vw + 16px));
+  background: #fde5c9 url("assets/scroll-paper-motif.svg") top center / clamp(108px, 17.8svh, 200px) auto repeat;
+}
+.pavilion-art {
+  position: relative;
+  width: min(95vw, 1080px);
+  aspect-ratio: 1500 / 927;
+  margin-top: max(-4.25vw, -48px);
+  transform: translateY(var(--pavilion-drift, 0%));
+}
+.pavilion-art img {display:block;width:100%;height:auto}
+.pavilion-motion,.pavilion-film {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.pavilion-film {object-fit:fill}
+.pavilion-art.show-canvas .pavilion-film {visibility:hidden}
+.pavilion-roof {position:absolute;inset:0 0 auto;height:48%;pointer-events:none}
+@media (prefers-reduced-motion:reduce) {
+  .pavilion-art {transform:none}
+}
+.portrait-gallery {
+  --wine: #4a021e;
+  --gallery-type: 'Cormorant Garamond', 'Times New Roman', serif;
+  --gutter: clamp(24px, 4vw, 160px);
+  position: relative;
+  background: #f4e0c2;
+  color: var(--wine);
+  isolation: isolate;
+}
+.portrait-gallery *, .portrait-gallery *::before, .portrait-gallery *::after {box-sizing: border-box}
+.gallery-seam {
+  position: absolute; top: 0; z-index: 2;
+  left: 50%; transform: translate(-50%, -69%);
+  width: min(100%, 50vw); height: min(7.95vw, 125px);
+  display: flex; align-items: end; justify-content: center; pointer-events: none;
+}
+.gallery-seam::before, .gallery-seam::after {
+  content: ''; position: absolute; top: 69%; width: 45%; height: 2px;
+  background: linear-gradient(90deg, transparent, #9e7643 35%, #e3bb75 74%, transparent);
+}
+.gallery-seam::before {left: 0}
+.gallery-seam::after {right: 0; transform: scaleX(-1)}
+.gallery-seam img {width: 60%; height: 100%; object-fit: fill; opacity: .88}
+.gallery-stage {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  min-height: 100svh; padding: clamp(36px, 6vw, 88px) 0;
+  background-color: #efdbbd;
+  background-image: linear-gradient(#eae0d78c, #eae0d78c), url('assets/gallery-wallpaper.webp');
+  background-position: center, 50% var(--wall-y, 50%); background-size: cover; background-repeat: no-repeat;
+}
+.portrait-gallery.is-guided {height: calc(var(--stage-height) + var(--rail-travel))}
+.is-guided .gallery-stage {position: sticky; top: var(--stage-top, 0)}
+.gallery-skip:not(:focus) {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden}
+.gallery-skip:focus {position: absolute; top: 9px; right: 12px; z-index: 3; padding: 10px 14px; background: #fde5c9; color: #4a021e}
+.gallery-wall {position: relative}
+.gallery-wall::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px; border-radius: 4px;
+  background: linear-gradient(#f2d9bf, #c0284c 24%, #800033 55%, #4a021e);
+  box-shadow: 0 12px 20px #28000f39;
+}
+.gallery-viewport {
+  width: 100%; position: relative; overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+  cursor: grab; scroll-padding-inline: var(--gutter);
+}
+.gallery-viewport::-webkit-scrollbar {display: none}
+.gallery-viewport[tabindex="-1"] {cursor: auto}
+.gallery-viewport:focus-visible {outline: 2px solid var(--wine); outline-offset: -3px}
+.gallery-viewport.is-dragging {cursor: grabbing; user-select: none}
+.gallery-track {
+  display: flex; align-items: flex-start; justify-content: center; width: max-content; min-width: 100%; list-style: none;
+  gap: 100px; padding: 3px var(--gutter) 37px; margin: 0;
+}
+.gallery-track > li {
+  --frame-width: 350px;
+  flex: 0 0 var(--frame-width); width: var(--frame-width);
+  perspective: 1400px; padding: 0; margin: 0;
+}
+.gallery-hanging {display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0}
+.gallery-wire {
+  position: relative; display: block; height: calc(var(--cord) - 24px); width: calc(var(--frame-width) * .64);
+}
+.gallery-wire::before {
+  content: ''; position: absolute; inset: 0 0 -1px;
+  background: repeating-linear-gradient(136deg,#9e1b32 0 3px,#f6d4a5 3px 4px);
+  clip-path: polygon(0 100%,49.6% 0,50.4% 0,100% 100%,98.7% 100%,50% 2.5%,1.3% 100%);
+}
+.gallery-wire::after {
+  content: ''; position: absolute; width: 15px; height: 15px; left: 50%; top: -6px; transform: translateX(-50%);
+  border-radius: 50%; border: 3px solid #eed2af;
+  box-shadow: inset 0 0 0 1px #703848,0 1px 1px #702139;
+}
+.gallery-frame {
+  position: relative; width: var(--frame-width); color: var(--wine);
+  border: 18px solid; border-color: #8c1a40 #4f0421 #380116 #6b0e30;
+  box-shadow: 0 0 0 1px #2a0010, 11px 17px 25px #28000f50, 3px 6px 9px #28000f35;
+  transform-style: preserve-3d;
+}
+.gallery-frame::before {
+  content: ''; position: absolute; inset: -18px; background: #380116;
+  transform: translate(3px,3px) translateZ(-12px); pointer-events: none;
+}
+.gallery-frame::after {
+  content: ''; position: absolute; inset: 5px; z-index: 1; pointer-events: none;
+  background: linear-gradient(112deg,#fff2 0%,#fff1 24%,transparent 48%) var(--glint,50%) center / 123% 100%;
+}
+.gallery-mat {
+  margin: 0; padding: 20px 20px 0; border: 6px solid;
+  border-color: #7d0c2a #c8284d #d8395c #8f1233;
+  background: linear-gradient(#f5e2cc,#eed3b5);
+  box-shadow: inset 2px 3px 6px #3c0a1445;
+}
+.couple-portrait > img {
+  display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  height: auto; object-position: 50% 79%;
+  background: #ead8c2; border: 3px ridge #fce9d4; user-select: none;
+}
+.gallery-mat figcaption {
+  padding: 12px 5px 14px; text-align: center;
+  font: italic 600 27.5px/1.1 var(--gallery-type);
+}
+.couple-portrait {position: relative; background: #ffebce}
+.couple-portrait::before, .chat-thread::before {
+  content: ''; position: absolute; width: 21%; height: 15px; pointer-events: none;
+  background: repeating-linear-gradient(110deg,#e3ae57 0 5px,#ffe3a9 5px 8px);
+  opacity: .94; clip-path: polygon(2% 0,100% 5%,97% 23%,100% 44%,97% 68%,99% 98%,0 93%,3% 70%,0 50%,3% 30%);
+}
+.couple-portrait::before {top: 15px; left: 8px; transform: rotate(-17deg)}
+.couple-portrait figcaption {color: #63203a}
+.couple-portrait figcaption i {color: #a25139}
+.heart-sticker {
+  position: absolute; right: 4%; bottom: 12%; z-index: 2; transform: rotate(14deg);
+  font: 48px/1 Georgia,serif; color: #c34d63; -webkit-text-stroke: 5px #fff5df;
+  paint-order: stroke fill; filter: drop-shadow(1px 3px 1px #481d3260); pointer-events: none;
+}
+.story-paper, .gallery-chat {
+  min-height: calc((var(--frame-width) - 88px) * 4 / 3 + 88px);
+  container-type: inline-size;
+}
+.story-paper {grid-template-columns: minmax(0,1fr)}
+.story-paper h3, .gallery-chat h3 {margin: 0; font-family: 'Instrument Serif',Georgia,serif; font-weight: 400}
+.story-paper p, .gallery-chat figcaption small {font-family: 'DM Sans',Arial,sans-serif; font-weight: 500}
+.story-intro {
+  --wine-paper: #530e30;
+  --foil: #d9ae68;
+  display: grid; grid-template-rows: auto 1fr; position: relative; isolation: isolate;
+  padding: 0; color: #492c30; background: #ffeadc;
+}
+.story-intro::after, .story-bios::after {
+  content: ''; position: absolute; inset: 5px; z-index: 1; border: 1px solid #bc915d;
+  pointer-events: none;
+}
+.postcard-view {
+  padding: 11px 13px 13px; background: var(--wine-paper); color: #fff2c9;
+}
+.postcard-view img {
+  display: block; width: 100%; height: auto; aspect-ratio: 2.25; object-fit: contain;
+  mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent),
+              linear-gradient(to bottom, transparent, black 7% 93%, transparent);
+  mask-composite: intersect;
+}
+.postcard-places {
+  display: flex; justify-content: center; align-items: center; gap: .65em; margin-top: 4px;
+  font: 600 clamp(9px,3.6cqi,11px)/1.3 'DM Sans',Arial,sans-serif; letter-spacing: .1em; text-transform: uppercase;
+}
+.postcard-places i {display: flex; align-items: center; gap: .35em; color: var(--foil); font: 12px/1 Georgia,serif}
+.postcard-places i::before, .postcard-places i::after {content: ''; width: 1.35em; border-top: 1px dashed var(--foil)}
+.postcard-note {
+  display: grid; align-content: center; padding: 17px 24px 21px; border-top: 3px double #b47a51;
+  background: linear-gradient(120deg,#fff0d8,#f7d6c8 84%,#f0c7ba);
+}
+.postcard-note h3 {
+  color: #781b42; font: italic 400 clamp(30px,13.2cqi,40px)/1 'Instrument Serif',Georgia,serif;
+}
+.postcard-note p {margin: 8px 0 0; font: 400 clamp(15px,5.4cqi,17px)/1.45 Georgia,serif}
+.postcard-note .postcard-signature {
+  margin-top: 12px; color: #77213e; font: italic 600 clamp(23px,9cqi,28px)/1.05 var(--gallery-type);
+}
+.postcard-signature span {
+  display: block; margin-bottom: 2px; color: #684432;
+  font: italic 400 clamp(13px,4.8cqi,15px)/1.2 Georgia,serif;
+}
+
+.story-bios {
+  --gold-thread: #d8b571; position: relative; display: grid; grid-template-rows: 1fr 8px 1fr;
+  padding: 0; background: #f8cdcf;
+}
+.couple-bio {
+  display: grid; align-content: center; gap: 7px; padding: 17px 24px;
+}
+.groom-bio {
+  background: linear-gradient(to right,transparent 8px,#d3ab5f 8px 10px,transparent 10px 12px,#bf974c 12px 13px,transparent 13px),
+              linear-gradient(130deg,#703b88,#57266e 70%,#471d5b) #57266e;
+  color: #fff4e2;
+}
+.bride-bio {
+  background: linear-gradient(to left,transparent 8px,#aa7446 8px 10px,transparent 10px 12px,#a27740 12px 13px,transparent 13px),
+              linear-gradient(125deg,#ffe0df,#f2c0ca 65%,#ecc0cd) #f2c0ca;
+  color: #4c2339;
+}
+.bio-heading {display: flex; align-items: center; justify-content: space-between; gap: 8px}
+.bio-emblem {
+  width: clamp(52px,24cqi,76px); height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: 50% 50% 5px 5px; border: 2px solid #ffe5ad; outline: 1px solid #ad843f;
+  box-shadow: 0 2px 4px #51341729;
+}
+.bio-role {
+  color: #ffd78f; font: 600 clamp(10px,3.55cqi,11px)/1.25 'DM Sans',Arial,sans-serif;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.bride-bio .bio-role {color: #722849}
+.couple-bio h3 {margin: 2px 0 0; font: 400 clamp(34px,15cqi,46px)/1 'Instrument Serif',Georgia,serif}
+.groom-bio h3 {color: #ffdea2}
+.bride-bio h3 {color: #781c45}
+.couple-bio p {margin: 0; font: 400 clamp(15px,5.4cqi,17px)/1.42 Georgia,serif}
+.bio-divider {
+  border-block: 1px solid #b18b46;
+  background: repeating-linear-gradient(45deg,#eac788 0 3px,transparent 3px 8px),
+              repeating-linear-gradient(-45deg,transparent 0 3px,#edce8b 3px 5px,transparent 5px 8px),#93404c;
+}
+.gallery-chat {
+  display: grid; align-content: center; gap: 18px; padding: 22px 16px;
+  background: linear-gradient(155deg,#e3f0e7,#eaf2eb 55%,#e3e9f0);
+}
+.gallery-chat h3 {text-align: center; color: #214f50; font: italic 400 clamp(25px,13cqi,35px)/1.05 'Instrument Serif',Georgia,serif}
+.chat-thread {
+  position: relative; color: #262a2d; background: #fffdfa; border: 1px solid #b9ccca; border-radius: 8px;
+  box-shadow: 0 3px 8px #65432617;
+  font: 500 clamp(12px, 6cqi, 16px)/1.25 'DM Sans', Arial, sans-serif;
+}
+.chat-thread::before {top: -6px; right: 3%; width: 15%; height: 12px; transform: rotate(9deg)}
+.chat-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: .85em .9em; border-bottom: 1px solid #dcdedc;
+}
+.chat-heading > span {font-size: .78em; color: #485351}
+.chat-brand {color: #0a66c2; font: 700 1.3em/1 Arial, sans-serif; letter-spacing: -.06em}
+.chat-brand span {
+  display: inline-block; padding: .01em .09em .03em; margin-left: .05em;
+  background: #0a66c2; color: white; border-radius: .1em; text-transform: lowercase;
+}
+.chat-messages {display: grid; gap: 1.2em; list-style: none; margin: 0; padding: 1.3em .9em}
+.chat-message {display: flex; gap: .5em; align-items: flex-start}
+.chat-avatar {
+  flex: 0 0 2em; height: 2em; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; background: #f2d5da; color: #742840;
+}
+.from-gulshan {flex-direction: row-reverse; text-align: right}
+.from-gulshan .chat-avatar {background: #d4e9df; color: #235146}
+.chat-message strong {display: block; font-size: .85em; line-height: 1.15}
+.chat-message p {
+  display: inline-block; margin: .32em 0 0; padding: .34em .9em;
+  border-radius: .75em .75em .75em .14em; background: #edf1f3;
+}
+.from-gulshan p {color: white; background: #0b609e; border-radius: .75em .75em .14em .75em}
+.gallery-mat.gallery-chat figcaption {padding: 0; font-size: clamp(17px, 9cqi, 24px); line-height: 1.12}
+.gallery-chat figcaption small {display: block; max-width: 26ch; margin: 8px auto 0; color: #385456; font-size: clamp(12px,5.5cqi,15px); line-height: 1.4}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-waiting .chat-message {opacity: 0}
+  .chat-arrived .chat-message {animation: message-arrival .34s ease-out both}
+  .chat-arrived .from-yojna {animation-delay: .7s}
+  @keyframes message-arrival {from {opacity: 0; transform: translateY(4px)} to {opacity: 1; transform: none}}
+}
+.gallery-navigation {display: flex; gap: 12px; justify-content: center; align-items: center}
+.gallery-instruction {margin: 0; font: italic 500 18px/1.3 var(--gallery-type)}
+.gallery-controls {display: flex; gap: 7px; align-items: center}
+.gallery-controls[hidden] {display: none}
+.gallery-controls button {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid #87572e77; background: #fdf2e166; color: var(--wine); font: 19px Georgia,serif;
+}
+.gallery-controls button:disabled {opacity: .38; cursor: default}
+.gallery-controls button:focus-visible {outline: 2px solid var(--wine); outline-offset: 1px}
+.gallery-counter {font: 11px/1.4 'DM Sans', Arial, sans-serif}
+@media (orientation: portrait) {
+  .gallery-seam {width: 100%; height: 15.9vw}
+}
+@media (max-width: 700px) {
+  .portrait-gallery {--gutter: 0px}
+  .gallery-track {gap: 0; padding-bottom: 25px}
+  .gallery-track > li {--frame-width: min(80vw,340px); width: 100vw; flex-basis: 100vw; scroll-snap-align: center}
+  .portrait-gallery:not(.is-guided) .gallery-viewport {scroll-snap-type: x mandatory}
+  .gallery-mat figcaption {font-size: 26px}
+}
+@media (max-height: 620px) {
+  .gallery-stage {padding: 30px 0}
+  .gallery-wire {height: calc(var(--cord) * .6)}
+}
+@media (max-width: 370px) and (orientation:portrait) {
+  .postcard-view {padding: 8px 6px 10px}
+  .postcard-places {gap: .35em}
+  .postcard-places i::before, .postcard-places i::after {width: .6em}
+  .postcard-note {padding: 14px 17px 15px}
+  .couple-bio {padding: 13px 18px; gap: 6px}
+}
+@media (max-height: 480px) and (orientation:landscape) {
+  .portrait-gallery {--gutter: 60px}
+  .gallery-track {gap: 48px; padding-bottom: 10px}
+  .gallery-track > li {--frame-width: 176px}
+  .gallery-track > [data-story="intro"], .gallery-track > [data-story="couple"] {--frame-width: 202px}
+  .gallery-wire {height: calc(var(--cord) * .36)}
+  /* The wall pins at its lower edge on short screens. Hang the postcard low enough to read in full. */
+  .gallery-track > [data-story="intro"] {align-self: stretch}
+  [data-story="intro"] .gallery-hanging {height: 100%}
+  [data-story="intro"] .gallery-wire {flex: 1 0 auto}
+  .gallery-frame {border-width: 11px}
+  .gallery-mat {padding: 8px 8px 0; border-width: 3px}
+  .gallery-mat figcaption {font-size: 18px; padding: 6px 3px}
+  .gallery-chat {min-height: 195px; padding: 8px 6px; gap: 8px}
+  .story-paper {min-height: 195px; padding: 0}
+  .story-intro::after, .story-bios::after {inset: 3px}
+  .postcard-view {padding: 6px 5px 7px}
+  .postcard-places {font-size: 8px; letter-spacing: .015em; gap: .35em}
+  .postcard-places i::before, .postcard-places i::after {width: .35em}
+  .postcard-note {padding: 8px 10px 10px}
+  .postcard-note h3 {font-size: 24px}
+  .postcard-note p {margin-top: 4px; font-size: 12px; line-height: 1.28}
+  .postcard-note .postcard-signature {font-size: 19px; margin-top: 6px}
+  .postcard-signature span {font-size: 11px; margin-bottom: 1px}
+  .story-bios {grid-template-rows: auto 5px auto}
+  .couple-bio {padding: 9px 14px; gap: 4px}
+  .bio-role {font-size: 8px; letter-spacing: .1em}
+  .bio-emblem {width: 33px; border-width: 1px}
+  .couple-bio h3 {font-size: 24px}
+  .couple-bio p {font-size: 12px; line-height: 1.28}
+  .heart-sticker {font-size: 28px}
+  .chat-thread {font-size: 11px}
+  .chat-heading {padding: .6em}
+  .chat-messages {gap: .65em; padding: .65em}
+  .gallery-stage {padding: 12px 0 6px}
+}
