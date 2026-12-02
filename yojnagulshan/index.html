@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="invitation.css?v=25">
   <link rel="stylesheet" href="ceremonies.css?v=30">
   <link rel="stylesheet" href="gallery.css?v=26">
-  <script src="invitation.js?v=25" defer></script>
+  <script src="invitation.js?v=navrai-1" defer></script>
   <script src="pavilion-details.js?v=31" defer></script>
   <script src="garden-sky.js?v=9" defer></script>
   <script src="garden-details.js?v=9" defer></script>
@@ -33,21 +33,20 @@
   <script src="ending.js?v=27" defer></script>
 </head>
 <body>
-  <button class="sound-control" type="button" aria-controls="music-panel" aria-expanded="false" aria-label="Open music player" title="Mangalayam · Saathiya" hidden>
+  <button class="sound-control" type="button" aria-controls="music" aria-label="Play Navrai Majhi" title="Play Navrai Majhi" hidden>
     <svg class="music-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19 3v12.6c0 2-1.8 3.6-4.1 3.6-1.8 0-3.2-1-3.2-2.5 0-1.9 2.2-3.4 4.4-3.1l.7.2V7.4L8.9 9v9.3c0 1.9-1.9 3.4-4.1 3.4-1.8 0-3.2-1-3.2-2.5 0-1.8 2.2-3.3 4.4-3l.7.1V5.5z"/></svg>
     <svg class="music-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
     <span class="music-close" aria-hidden="true">×</span>
   </button>
   <section class="music-panel" id="music-panel" aria-label="Wedding music" hidden>
-    <iframe class="studio-player" title="Mangalayam from Saathiya, studio recording on Apple Music" data-src="https://embed.music.apple.com/in/album/mangalayam/673594500?i=673594560" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <p class="music-preview-note">Signed-out guests hear a 30-second preview.</p>
+    <iframe class="studio-player" title="Navrai Majhi from English Vinglish" data-src="https://www.youtube-nocookie.com/embed/2Cy-j4Oxrqs" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <div class="music-options">
-      <a href="https://music.apple.com/in/album/mangalayam/673594500?i=673594560" target="_blank" rel="noopener noreferrer">Full track on Apple Music ↗</a>
+      <a href="https://youtu.be/2Cy-j4Oxrqs" target="_blank" rel="noopener noreferrer">Watch Navrai Majhi on YouTube ↗</a>
       <button type="button" class="instrumental-play">Play offline instrumental</button>
     </div>
     <span class="music-status" role="status"></span>
   </section>
-  <audio id="music" preload="none" loop src="assets/wedding-music.mp3" data-studio-src="assets/mangalayam.m4a"></audio>
+  <audio id="music" preload="none" loop src="assets/navrai-majhi.m4a" data-track-title="Navrai Majhi" data-instrumental-src="assets/wedding-music.mp3"></audio>
   <main>
     <section class="opening" id="invitation" aria-label="Wedding invitation">
       <div class="garden-scene" id="garden">

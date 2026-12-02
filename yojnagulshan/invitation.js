@@ -52,13 +52,14 @@
   const panel = document.getElementById('music-panel');
   const studioPlayer = panel.querySelector('.studio-player');
   const status = panel.querySelector('.music-status');
-  const instrumentalSource = music.getAttribute('src');
-  let studioSource = music.dataset.studioSrc;
+  const instrumentalSource = music.dataset.instrumentalSrc;
+  const trackTitle = music.dataset.trackTitle;
+  let studioSource = music.getAttribute('src');
 
   function syncSoundControl() {
     let label;
     if (studioSource) {
-      label = music.paused ? 'Play Mangalayam' : 'Pause Mangalayam';
+      label = (music.paused ? 'Play ' : 'Pause ') + trackTitle;
       sound.setAttribute('aria-controls', music.id);
       sound.removeAttribute('aria-expanded');
     } else {
@@ -70,7 +71,7 @@
     }
     sound.toggleAttribute('data-playing', !music.paused && panel.hidden);
     sound.setAttribute('aria-label', label);
-    sound.title = label === 'Open music player' ? 'Mangalayam · Saathiya' : label;
+    sound.title = label;
   }
   function closePlayer() {
     studioPlayer.removeAttribute('src');
@@ -91,7 +92,6 @@
     document.removeEventListener('click', playStudioTrack);
   }
   if (studioSource) {
-    music.src = studioSource;
     music.addEventListener('playing', stopAutoplayRetry, {once:true});
     music.addEventListener('error', () => {
       stopAutoplayRetry();
